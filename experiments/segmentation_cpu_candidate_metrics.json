@@ -1,0 +1,811 @@
+{
+  "model": "EfficientNetB0 attention U-Net + validation-selected mask refinement",
+  "input_size": 256,
+  "threshold": 0.6,
+  "tta_hflip": false,
+  "selected_phase": "fine",
+  "validation_dice": 0.6957616165579305,
+  "n_test": 542,
+  "patients_test": 45,
+  "dice": 0.689757674988481,
+  "iou": 0.5975923223783108,
+  "patient_macro_dice": 0.675730777929258,
+  "dice_by_class": {
+    "meningioma": 0.7892509304783282,
+    "glioma": 0.5625573140334234,
+    "pituitary": 0.7979784523891633
+  },
+  "history": {
+    "val_hard_dice": [
+      0.612779438495636,
+      0.6416094303131104,
+      0.6762970089912415,
+      0.6566386818885803,
+      0.6833928823471069,
+      0.6775348782539368,
+      0.7027444839477539,
+      0.7092763185501099,
+      0.7086514234542847,
+      0.6985401511192322,
+      0.7383632063865662,
+      0.7524517178535461,
+      0.7243684530258179,
+      0.7349184155464172,
+      0.7495996356010437,
+      0.7271148562431335,
+      0.7304094433784485,
+      0.7377408146858215
+    ],
+    "hard_iou": [
+      0.3484382927417755,
+      0.49221548438072205,
+      0.5704673528671265,
+      0.6040710806846619,
+      0.6348626017570496,
+      0.6498327851295471,
+      0.6747532486915588,
+      0.6822346448898315,
+      0.7048932909965515,
+      0.7191211581230164,
+      0.726687490940094,
+      0.7324820756912231,
+      0.741605281829834,
+      0.7515450716018677,
+      0.7577515244483948,
+      0.7656260132789612,
+      0.7723305225372314,
+      0.7778182625770569
+    ],
+    "loss": [
+      0.9736136794090271,
+      0.7118142247200012,
+      0.5338988900184631,
+      0.42046159505844116,
+      0.34904050827026367,
+      0.3114226758480072,
+      0.2787335216999054,
+      0.26580649614334106,
+      0.2398862987756729,
+      0.2241232693195343,
+      0.2139963060617447,
+      0.20767782628536224,
+      0.19848771393299103,
+      0.1871911883354187,
+      0.1818276047706604,
+      0.17404448986053467,
+      0.16776013374328613,
+      0.16257648169994354
+    ],
+    "val_hard_iou": [
+      0.48783203959465027,
+      0.5141887664794922,
+      0.5625625848770142,
+      0.5506635308265686,
+      0.5612406730651855,
+      0.5691015720367432,
+      0.5931578874588013,
+      0.6059598922729492,
+      0.6081188321113586,
+      0.5966789126396179,
+      0.6342454552650452,
+      0.6480776071548462,
+      0.6235411763191223,
+      0.6299603581428528,
+      0.6465315222740173,
+      0.6278400421142578,
+      0.6319330930709839,
+      0.6383079290390015
+    ],
+    "hard_dice": [
+      0.46766397356987,
+      0.6215250492095947,
+      0.6901808977127075,
+      0.7169437408447266,
+      0.7443149089813232,
+      0.7596570253372192,
+      0.7783286571502686,
+      0.783282458782196,
+      0.8025960326194763,
+      0.8150925636291504,
+      0.8215917944908142,
+      0.8258815407752991,
+      0.8335256576538086,
+      0.842654287815094,
+      0.8464787602424622,
+      0.8528467416763306,
+      0.8585959076881409,
+      0.8625825643539429
+    ],
+    "val_loss": [
+      0.8272706270217896,
+      0.6146175265312195,
+      0.48485904932022095,
+      0.4377475678920746,
+      0.4091818928718567,
+      0.39232540130615234,
+      0.36316388845443726,
+      0.35317471623420715,
+      0.34947559237480164,
+      0.3604547679424286,
+      0.3165926933288574,
+      0.2977273464202881,
+      0.3278893530368805,
+      0.3189048767089844,
+      0.2982829213142395,
+      0.32514333724975586,
+      0.3213331401348114,
+      0.31355395913124084
+    ]
+  },
+  "counts": {
+    "train": 1843,
+    "val": 679,
+    "test": 542
+  },
+  "manifest_sha256": "cccded36553ff442a7ce7488c1f4133170dbb19f901074c37c1ac9455c0e4f8d",
+  "tta_mode": "vflip",
+  "postprocess": "largest",
+  "validation_patient_macro_dice": 0.686866186811712,
+  "old_recomputed_fp32": {
+    "dice": 0.69612521569977,
+    "iou": 0.5867558799762428,
+    "patient_macro_dice": 0.6711037986635183,
+    "dice_by_class": {
+      "meningioma": 0.7793589302249734,
+      "glioma": 0.6008053899572483,
+      "pituitary": 0.7719694388354191
+    },
+    "n_test": 542,
+    "patients_test": 45
+  },
+  "refinement_trials": [
+    {
+      "mode": "identity",
+      "threshold": 0.35,
+      "postprocess": "none",
+      "dice": 0.67350485314155,
+      "iou": 0.551997972397594,
+      "patient_macro_dice": 0.6493843144168526,
+      "dice_by_class": {
+        "meningioma": 0.8131416037151442,
+        "glioma": 0.6247695502955222,
+        "pituitary": 0.6341553992114758
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "identity",
+      "threshold": 0.4,
+      "postprocess": "none",
+      "dice": 0.6756189749386776,
+      "iou": 0.5546196789277767,
+      "patient_macro_dice": 0.6517802296247944,
+      "dice_by_class": {
+        "meningioma": 0.815738454578708,
+        "glioma": 0.6254543096528854,
+        "pituitary": 0.6385827896899003
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "identity",
+      "threshold": 0.45,
+      "postprocess": "none",
+      "dice": 0.6775054220463262,
+      "iou": 0.5569610152363245,
+      "patient_macro_dice": 0.6539281741639931,
+      "dice_by_class": {
+        "meningioma": 0.818094043867958,
+        "glioma": 0.6259369776127964,
+        "pituitary": 0.6427458494849502
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "identity",
+      "threshold": 0.5,
+      "postprocess": "none",
+      "dice": 0.679323931158853,
+      "iou": 0.5592224773756674,
+      "patient_macro_dice": 0.6560360581985307,
+      "dice_by_class": {
+        "meningioma": 0.820358122340038,
+        "glioma": 0.6264163048467879,
+        "pituitary": 0.6467381137233362
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "identity",
+      "threshold": 0.55,
+      "postprocess": "none",
+      "dice": 0.6810459113321831,
+      "iou": 0.5613936702131385,
+      "patient_macro_dice": 0.6580437135291346,
+      "dice_by_class": {
+        "meningioma": 0.8225865547246872,
+        "glioma": 0.6267358681837184,
+        "pituitary": 0.6506982512036362
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "identity",
+      "threshold": 0.6,
+      "postprocess": "none",
+      "dice": 0.6827547145684322,
+      "iou": 0.5635680794383662,
+      "patient_macro_dice": 0.6600914807913969,
+      "dice_by_class": {
+        "meningioma": 0.8246771856231507,
+        "glioma": 0.627028031641019,
+        "pituitary": 0.654792451139281
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "identity",
+      "threshold": 0.65,
+      "postprocess": "none",
+      "dice": 0.6843838748003802,
+      "iou": 0.5656378969987302,
+      "patient_macro_dice": 0.6621321131352645,
+      "dice_by_class": {
+        "meningioma": 0.8267978722123965,
+        "glioma": 0.6271011101676139,
+        "pituitary": 0.6589725924904273
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "hflip",
+      "threshold": 0.35,
+      "postprocess": "none",
+      "dice": 0.6629852041398362,
+      "iou": 0.5391388673937544,
+      "patient_macro_dice": 0.6371872334366143,
+      "dice_by_class": {
+        "meningioma": 0.7984867514971855,
+        "glioma": 0.6204447595630529,
+        "pituitary": 0.6155709044747523
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "hflip",
+      "threshold": 0.4,
+      "postprocess": "none",
+      "dice": 0.6678270145474319,
+      "iou": 0.5447924246937343,
+      "patient_macro_dice": 0.6426845773152522,
+      "dice_by_class": {
+        "meningioma": 0.8038609608974477,
+        "glioma": 0.6223505339594272,
+        "pituitary": 0.6256050685606093
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "hflip",
+      "threshold": 0.45,
+      "postprocess": "none",
+      "dice": 0.6740885969079434,
+      "iou": 0.5521104210281751,
+      "patient_macro_dice": 0.649730670628661,
+      "dice_by_class": {
+        "meningioma": 0.8106434199798687,
+        "glioma": 0.6249058268833082,
+        "pituitary": 0.6385663027430882
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "hflip",
+      "threshold": 0.5,
+      "postprocess": "none",
+      "dice": 0.6873381744246994,
+      "iou": 0.5689623185115723,
+      "patient_macro_dice": 0.6660396306906431,
+      "dice_by_class": {
+        "meningioma": 0.8256462390305669,
+        "glioma": 0.626725418058475,
+        "pituitary": 0.6723362483477107
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "hflip",
+      "threshold": 0.55,
+      "postprocess": "none",
+      "dice": 0.6903723269122494,
+      "iou": 0.5735892060748611,
+      "patient_macro_dice": 0.6703026041657966,
+      "dice_by_class": {
+        "meningioma": 0.8297481374151261,
+        "glioma": 0.6260506142367109,
+        "pituitary": 0.681550364443006
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "hflip",
+      "threshold": 0.6,
+      "postprocess": "none",
+      "dice": 0.6926791903893106,
+      "iou": 0.5767929302741562,
+      "patient_macro_dice": 0.673366130957524,
+      "dice_by_class": {
+        "meningioma": 0.8330776233252097,
+        "glioma": 0.6255353450334353,
+        "pituitary": 0.6883578192973033
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "hflip",
+      "threshold": 0.65,
+      "postprocess": "none",
+      "dice": 0.6944160935963651,
+      "iou": 0.5793056956504243,
+      "patient_macro_dice": 0.6755845275446581,
+      "dice_by_class": {
+        "meningioma": 0.835614230952048,
+        "glioma": 0.6248100225995463,
+        "pituitary": 0.6941101341626049
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.35,
+      "postprocess": "none",
+      "dice": 0.6487675571008283,
+      "iou": 0.522137523426474,
+      "patient_macro_dice": 0.6143996803310169,
+      "dice_by_class": {
+        "meningioma": 0.7754398551017169,
+        "glioma": 0.619494035204033,
+        "pituitary": 0.5840559285661642
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.4,
+      "postprocess": "none",
+      "dice": 0.6548300522660064,
+      "iou": 0.5292193568348932,
+      "patient_macro_dice": 0.6214636477852676,
+      "dice_by_class": {
+        "meningioma": 0.7831677843377096,
+        "glioma": 0.622548511994297,
+        "pituitary": 0.5943631520123481
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.45,
+      "postprocess": "none",
+      "dice": 0.6628538362161325,
+      "iou": 0.5386718100337348,
+      "patient_macro_dice": 0.6311063820135534,
+      "dice_by_class": {
+        "meningioma": 0.7936690094543967,
+        "glioma": 0.6264353222750892,
+        "pituitary": 0.608045352200515
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.5,
+      "postprocess": "none",
+      "dice": 0.6943850191548137,
+      "iou": 0.5798225306857026,
+      "patient_macro_dice": 0.6788196708120966,
+      "dice_by_class": {
+        "meningioma": 0.8512370547984901,
+        "glioma": 0.6345788590950027,
+        "pituitary": 0.6600183073601136
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.55,
+      "postprocess": "none",
+      "dice": 0.6917559483104123,
+      "iou": 0.5796260270294544,
+      "patient_macro_dice": 0.6793997183710914,
+      "dice_by_class": {
+        "meningioma": 0.854241193203986,
+        "glioma": 0.6245101035650275,
+        "pituitary": 0.6664344519122125
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.6,
+      "postprocess": "none",
+      "dice": 0.691429828556242,
+      "iou": 0.5804635776227336,
+      "patient_macro_dice": 0.6800141471637756,
+      "dice_by_class": {
+        "meningioma": 0.8553497473594187,
+        "glioma": 0.620655029001301,
+        "pituitary": 0.6715864711392278
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.65,
+      "postprocess": "none",
+      "dice": 0.6913517210710886,
+      "iou": 0.581212159986127,
+      "patient_macro_dice": 0.6805382642202582,
+      "dice_by_class": {
+        "meningioma": 0.8560124989730512,
+        "glioma": 0.6177515646008337,
+        "pituitary": 0.676285646228091
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "flip4",
+      "threshold": 0.35,
+      "postprocess": "none",
+      "dice": 0.6610211920968357,
+      "iou": 0.5366761958879788,
+      "patient_macro_dice": 0.6285641774180707,
+      "dice_by_class": {
+        "meningioma": 0.7880743767143089,
+        "glioma": 0.6255499484274262,
+        "pituitary": 0.6079832526091483
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "flip4",
+      "threshold": 0.4,
+      "postprocess": "none",
+      "dice": 0.667212144710582,
+      "iou": 0.5442148255647311,
+      "patient_macro_dice": 0.6358051109417114,
+      "dice_by_class": {
+        "meningioma": 0.79603320822801,
+        "glioma": 0.628066772457182,
+        "pituitary": 0.6196145482406894
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "flip4",
+      "threshold": 0.45,
+      "postprocess": "none",
+      "dice": 0.674128733926993,
+      "iou": 0.5526570755419753,
+      "patient_macro_dice": 0.6441198859266091,
+      "dice_by_class": {
+        "meningioma": 0.8052531080308278,
+        "glioma": 0.6307520981384322,
+        "pituitary": 0.6325398397959191
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "flip4",
+      "threshold": 0.5,
+      "postprocess": "none",
+      "dice": 0.6919713438529539,
+      "iou": 0.5761473083655557,
+      "patient_macro_dice": 0.6724677683687552,
+      "dice_by_class": {
+        "meningioma": 0.840439401037884,
+        "glioma": 0.6351087674794538,
+        "pituitary": 0.6599333281308831
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "flip4",
+      "threshold": 0.55,
+      "postprocess": "none",
+      "dice": 0.6913954534417658,
+      "iou": 0.5772272355767211,
+      "patient_macro_dice": 0.6749678287882004,
+      "dice_by_class": {
+        "meningioma": 0.8454861306670239,
+        "glioma": 0.6271920567984376,
+        "pituitary": 0.6682207693545634
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "flip4",
+      "threshold": 0.6,
+      "postprocess": "none",
+      "dice": 0.692385337125005,
+      "iou": 0.5793511605205576,
+      "patient_macro_dice": 0.6770143506689889,
+      "dice_by_class": {
+        "meningioma": 0.8484233969565518,
+        "glioma": 0.6242323510372619,
+        "pituitary": 0.6750138043996536
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "flip4",
+      "threshold": 0.65,
+      "postprocess": "none",
+      "dice": 0.6932074772697007,
+      "iou": 0.581287734192057,
+      "patient_macro_dice": 0.678779706324902,
+      "dice_by_class": {
+        "meningioma": 0.8506445239650369,
+        "glioma": 0.621308171044098,
+        "pituitary": 0.6817705732819571
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.65,
+      "postprocess": "small_02",
+      "dice": 0.6914004134953567,
+      "iou": 0.5813256687628678,
+      "patient_macro_dice": 0.6806053342644884,
+      "dice_by_class": {
+        "meningioma": 0.8562403692548043,
+        "glioma": 0.617730962179886,
+        "pituitary": 0.6762969763275485
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.65,
+      "postprocess": "small_05",
+      "dice": 0.6917172402364371,
+      "iou": 0.5818550570721953,
+      "patient_macro_dice": 0.6809123945199574,
+      "dice_by_class": {
+        "meningioma": 0.8569229449454802,
+        "glioma": 0.617952928680432,
+        "pituitary": 0.6764470369003427
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.65,
+      "postprocess": "largest",
+      "dice": 0.6949100087694895,
+      "iou": 0.59315010909916,
+      "patient_macro_dice": 0.6867334628104194,
+      "dice_by_class": {
+        "meningioma": 0.8680462123122298,
+        "glioma": 0.6159932667724629,
+        "pituitary": 0.6820370938462557
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.65,
+      "postprocess": "fill",
+      "dice": 0.6912998700522577,
+      "iou": 0.5812417592645585,
+      "patient_macro_dice": 0.6806377764675592,
+      "dice_by_class": {
+        "meningioma": 0.8563646348331124,
+        "glioma": 0.6176461657547944,
+        "pituitary": 0.6759500788691531
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.65,
+      "postprocess": "small_02_fill",
+      "dice": 0.6913485624765259,
+      "iou": 0.5813552680412993,
+      "patient_macro_dice": 0.6807048465117893,
+      "dice_by_class": {
+        "meningioma": 0.8565925051148655,
+        "glioma": 0.6176255633338468,
+        "pituitary": 0.6759614089686107
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.6,
+      "postprocess": "small_02",
+      "dice": 0.6915265136745745,
+      "iou": 0.5806567359641814,
+      "patient_macro_dice": 0.6801290058276596,
+      "dice_by_class": {
+        "meningioma": 0.8556503759786895,
+        "glioma": 0.6206873323715456,
+        "pituitary": 0.6716124807759343
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.6,
+      "postprocess": "small_05",
+      "dice": 0.6919936570593911,
+      "iou": 0.5813240338457097,
+      "patient_macro_dice": 0.6805426841415125,
+      "dice_by_class": {
+        "meningioma": 0.8562973354197325,
+        "glioma": 0.6211764977219463,
+        "pituitary": 0.6718642637828356
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.6,
+      "postprocess": "largest",
+      "dice": 0.6957616165579305,
+      "iou": 0.5933710783522119,
+      "patient_macro_dice": 0.686866186811712,
+      "dice_by_class": {
+        "meningioma": 0.8682950161211507,
+        "glioma": 0.6196798250787895,
+        "pituitary": 0.6779602820343201
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.6,
+      "postprocess": "fill",
+      "dice": 0.6913898649838461,
+      "iou": 0.5804978746933851,
+      "patient_macro_dice": 0.6801113352761278,
+      "dice_by_class": {
+        "meningioma": 0.8556269831077741,
+        "glioma": 0.6206181396169449,
+        "pituitary": 0.6712360974396888
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.6,
+      "postprocess": "small_02_fill",
+      "dice": 0.6914865501021787,
+      "iou": 0.5806910330348329,
+      "patient_macro_dice": 0.6802261939400117,
+      "dice_by_class": {
+        "meningioma": 0.855927611727045,
+        "glioma": 0.6206504429871895,
+        "pituitary": 0.6712621070763953
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.55,
+      "postprocess": "small_02",
+      "dice": 0.6918604820032564,
+      "iou": 0.5798026755891682,
+      "patient_macro_dice": 0.6795063562808663,
+      "dice_by_class": {
+        "meningioma": 0.8544550767929986,
+        "glioma": 0.6245762893360638,
+        "pituitary": 0.6665085267827061
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.55,
+      "postprocess": "small_05",
+      "dice": 0.6923657280214106,
+      "iou": 0.5805740353086525,
+      "patient_macro_dice": 0.6800167669437374,
+      "dice_by_class": {
+        "meningioma": 0.8552573363845045,
+        "glioma": 0.6250634602550622,
+        "pituitary": 0.6667638194489343
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.55,
+      "postprocess": "largest",
+      "dice": 0.6976531511047478,
+      "iou": 0.5942527061155791,
+      "patient_macro_dice": 0.6859958826207756,
+      "dice_by_class": {
+        "meningioma": 0.8686092169839426,
+        "glioma": 0.6254329899998701,
+        "pituitary": 0.6738643663439614
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.55,
+      "postprocess": "fill",
+      "dice": 0.6917085886956178,
+      "iou": 0.579626672987854,
+      "patient_macro_dice": 0.679418308232351,
+      "dice_by_class": {
+        "meningioma": 0.854406006475204,
+        "glioma": 0.6244474006683425,
+        "pituitary": 0.6662132598681935
+      },
+      "n_test": 679,
+      "patients_test": 46
+    },
+    {
+      "mode": "vflip",
+      "threshold": 0.55,
+      "postprocess": "small_02_fill",
+      "dice": 0.6918131223884619,
+      "iou": 0.5798033215475676,
+      "patient_macro_dice": 0.6795249461421261,
+      "dice_by_class": {
+        "meningioma": 0.8546198900642167,
+        "glioma": 0.6245135864393787,
+        "pituitary": 0.6662873347386871
+      },
+      "n_test": 679,
+      "patients_test": 46
+    }
+  ],
+  "development_benchmark": true,
+  "elapsed_seconds": 373.06578360699996,
+  "weight_training": "Original V2 weights retained; FP32 export, TTA/threshold/morphology selected on validation only."
+}

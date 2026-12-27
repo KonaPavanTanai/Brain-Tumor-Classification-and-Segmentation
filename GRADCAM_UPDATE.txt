@@ -1,0 +1,26 @@
+V3 GRAD-CAM UPDATE
+==================
+
+Copy/extract this archive's contents directly into your existing
+brain_tumor_analysis_v3 project folder. Replace app.py when asked.
+The brain_mri folder must merge with your EXISTING brain_mri folder.
+Do not delete the existing brain_mri folder or artifacts folder.
+Keep all four trained model/metric files unchanged.
+
+Then run:
+    python -m streamlit run app.py
+
+Changes:
+  - Removed the prominent educational-research warning banner.
+  - Moved model readiness status to the bottom of the screen.
+  - Added class-specific Grad-CAM under Tumor segmentation.
+  - Heatmap and overlay update with the selected MRI slice.
+  - Download heatmap and overlay as PNG.
+  - No additional dependencies or retraining.
+
+Grad-CAM uses the two actual convolutional encoder outputs and the
+selected class's margin in the V3 saved classifier. Each final feature
+map has size 4x4, so the explanation is coarse and resized to the MRI
+slice's native grid. The colored map is relative class evidence, not a
+tumor boundary, calibrated probability, or clinical interpretation.
+The original clinical-validation limitation is retained as a compact footer.
